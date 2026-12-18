@@ -1,0 +1,99 @@
+@font-face{font-family:'Urbanist';font-weight:500;font-style:normal;font-display:swap;src:url(fonts/urbanist-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Urbanist';font-weight:700;font-style:normal;font-display:swap;src:url(fonts/urbanist-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Urbanist';font-weight:800;font-style:normal;font-display:swap;src:url(fonts/urbanist-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:'Urbanist';font-weight:900;font-style:normal;font-display:swap;src:url(fonts/urbanist-latin-900-normal.woff2) format('woff2')}
+@font-face{font-family:'Questrial';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/questrial-latin-400-normal.woff2) format('woff2')}
+/* Compléments à la feuille Tailwind d'origine : carte topographique, fenêtres, admin, animations. */
+html{scroll-behavior:smooth}
+.topomap .reg{fill:#123A22;stroke:#F7EBC0;stroke-opacity:.55;stroke-width:2.5;cursor:pointer;transition:fill .25s}
+.topomap .reg:hover,.topomap .reg:focus{fill:#2E5A35;outline:none}.topomap .reg.on{fill:#2E5A35}
+.topomap .topo{fill:none;stroke:#2E5A35;stroke-width:3;stroke-linecap:round;pointer-events:none}
+.topomap .reg.on~* {}
+.topomap .pin{cursor:pointer}.topomap .pin .c{fill:#E8641A;stroke:#F7EBC0;stroke-width:5;transition:r .2s}
+.topomap .pin text{font:800 30px Urbanist,sans-serif;fill:#F7EBC0;paint-order:stroke;stroke:#123A22;stroke-width:8px;stroke-linejoin:round;pointer-events:none}
+.topomap .pin:hover .c,.topomap .pin:focus .c,.topomap .pin.on .c{fill:#A6D308;r:20}.topomap .pin:focus{outline:none}
+.topomap .pin .halo{fill:#A6D308;opacity:0}.topomap .pin.on .halo{animation:pulse 1.8s infinite}
+@keyframes pulse{0%{r:16;opacity:.5}100%{r:46;opacity:0}}
+@media (max-width:620px){.topomap .pin text{display:none}.topomap .pin .c{r:24}}
+button[aria-pressed=true].reg-btn{background:#123A22;color:#F7EBC0}
+article.on{border-color:#E8641A!important;box-shadow:0 0 0 3px #E8641A}
+.share-ok{font-size:13px;color:#123A22;margin-top:8px;width:100%}
+dialog.lm{border:0;border-radius:32px;padding:0;max-width:620px;width:calc(100% - 32px);background:#F7EBC0;color:#0E0E0E;box-shadow:0 30px 80px rgba(0,0,0,.4)}
+dialog.lm::backdrop{background:rgba(14,14,14,.6)}
+.lm-head{background:#123A22 url(motifs/topo-fin.svg) center/cover;color:#F7EBC0;padding:30px 30px 26px}
+.lm-head .n{font:900 34px/1 Urbanist,sans-serif;color:#A6D308}.lm-head h3{font:900 30px/1.05 Urbanist,sans-serif;margin:10px 0 0}
+.lm-body{padding:24px 30px 30px;line-height:1.6}.lm-body p{margin:0 0 14px;padding:0}.lm-body ul{list-style:none;padding:0;margin:0 0 20px}.lm-body li{margin:0;padding:12px 0;border-top:1px solid rgba(18,58,34,.2)}.lm-body li:last-child{border-bottom:1px solid rgba(18,58,34,.2)}
+.lm-x{position:absolute;top:14px;right:14px;background:#F7EBC0;color:#123A22;border:0;width:42px;height:42px;border-radius:50%;font:900 22px Urbanist,sans-serif;cursor:pointer}
+.lm-btn{display:inline-flex;border-radius:999px;background:#E8641A;color:#0E0E0E;font:800 15px Urbanist,sans-serif;padding:12px 22px;text-decoration:none}
+dialog.menu-m{margin:0 0 0 auto;height:100%;max-height:none;width:min(340px,86vw);border:0;padding:28px;background:#123A22;color:#F7EBC0}
+dialog.menu-m::backdrop{background:rgba(14,14,14,.55)}dialog.menu-m a{display:block;font:800 24px Urbanist,sans-serif;color:#F7EBC0;text-decoration:none;padding:12px 0;border-bottom:1px solid rgba(247,235,192,.15)}
+.msgf{font-size:14px;margin-top:10px;min-height:1.3em;font-weight:700}.msgf.err{color:#E8641A}
+#admin{background:#F7EBC0;padding:72px 0;color:#0E0E0E}#admin .wrap{max-width:80rem;margin:0 auto;padding:0 2rem}
+#admin h2{font:900 40px Urbanist,sans-serif;color:#123A22;margin:0 0 6px}
+.tables{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px;margin-top:24px}
+.tbl{background:#F7EBC0;border:2px solid rgba(18,58,34,.15);border-radius:28px;padding:20px;overflow-x:auto}
+.tbl h3{font:900 20px Urbanist,sans-serif;color:#123A22;margin:0 0 10px;display:flex;justify-content:space-between}
+.tbl table{border-collapse:collapse;width:100%;font-size:14px}.tbl th,.tbl td{text-align:left;padding:7px 8px;border-bottom:1px solid rgba(18,58,34,.12);white-space:nowrap}
+.cnt{background:#123A22;color:#F7EBC0;border-radius:99px;padding:2px 10px;font-size:13px}
+#accueil h1>span>span{display:inline-block;animation:mot .8s cubic-bezier(.2,.7,.2,1) both}
+@keyframes mot{from{transform:translateY(60%);opacity:0}to{transform:none;opacity:1}}
+.pre{opacity:0;transform:translateY(28px)}.in{transition:opacity .8s ease,transform .8s ease}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.pre{opacity:1;transform:none}}
+/* Titre d'accueil : laisse de la place aux jambages (g, p, virgule) que le masque d'animation coupait */
+#accueil h1>span{padding-bottom:.18em;margin-bottom:-.18em;padding-top:.04em;margin-top:-.04em}
+/* Transitions entre sections : le motif topographique s'estompe en haut et en bas au lieu d'être coupé net */
+section>[aria-hidden="true"][style*="motifs/"],footer>[aria-hidden="true"][style*="motifs/"]{
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 180px,#000 calc(100% - 180px),transparent 100%);
+          mask-image:linear-gradient(to bottom,transparent 0,#000 180px,#000 calc(100% - 180px),transparent 100%)}
+/* Programme : mêmes repères dans chaque carte (pastille de même largeur, titre sur la même hauteur) */
+#programme article>div:first-child{min-width:13rem}
+@media(min-width:900px){.l1{white-space:nowrap;width:max-content;max-width:none;margin-left:auto;margin-right:auto}}
+.hl{background:#E8641A;color:#0E0E0E;padding:0 .14em;border-radius:.16em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+#temoignages::before{content:"";position:absolute;top:5px;left:50%;width:min(1100px,88%);height:1px;transform:translateX(-50%);background:rgba(18,58,34,.28);z-index:2}
+#temoignages::after{content:"";position:absolute;top:0;left:50%;width:11px;height:11px;margin-left:-5.5px;border-radius:50%;background:#E8641A;z-index:2}
+/* Qui est Léa : frise compacte */
+#lea article h3{font-size:1.35rem;line-height:1.15}
+#lea article>div{padding:20px 22px 24px}
+#lea article>div p:last-child{font-size:.95rem;line-height:1.55}
+#lea ol>li{margin-top:0!important}
+#lea ol{display:flex;flex-direction:column;gap:28px}
+#lea article img,#lea article>span{aspect-ratio:2/1!important}
+@media(min-width:768px) and (max-width:1023px){
+#lea ol{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+#lea ol>li{width:auto!important;margin:0!important;padding:0!important}
+#lea ol>li>span[aria-hidden]{display:none}
+#lea .relative.mt-16>div[aria-hidden]{display:none}
+}
+@media(min-width:1024px){
+#lea .relative.mt-16{margin-top:3rem}
+#lea .relative.mt-16>div[aria-hidden]{display:none}
+#lea ol{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+#lea ol::before{content:"";position:absolute;left:12.5%;right:12.5%;top:8px;height:5px;border-radius:3px;background:#123A22}
+#lea ol>li{width:auto!important;margin:0!important;padding:34px 0 0!important}
+#lea ol>li>span[aria-hidden]{top:0!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;z-index:1}
+#lea article img,#lea article>span{aspect-ratio:4/3!important}
+#lea article{height:100%}
+}
+#lea article>span{display:block!important}
+@media(min-width:768px){#lea ol>li{display:flex}#lea ol>li>div{width:100%}}
+#partager [role=img][style*="background:#F7EBC0"]{box-shadow:0 0 0 2px #123A22}
+@media(min-width:768px){#ecologie ul.eu{grid-template-columns:repeat(3,minmax(0,1fr))}}
+#ecologie ul.eu{list-style:none;padding:0}
+.topomap .dom .reg{fill:#123A22}.topomap .domlab line{stroke:#123A22;stroke-opacity:.35;stroke-width:3;stroke-dasharray:2 10;stroke-linecap:round}.topomap .domlab text{font:800 30px Urbanist,sans-serif;fill:#123A22;text-anchor:middle}.topomap .domlab .outre{font:700 26px Urbanist,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+/* Agir : trois cartes alignées */
+#agir .grid.lg\:grid-cols-3>div>div{display:flex;flex-direction:column}
+#agir .grid.lg\:grid-cols-3 h3{min-height:2rem}
+#agir .grid.lg\:grid-cols-3 h3+p{min-height:3.2em;margin-bottom:20px}
+#agir form{display:flex;flex-direction:column;flex:1;gap:16px}
+#agir form>*{margin:0!important}
+#agir form label:has(input[type=checkbox]){margin-top:auto!important}
+#agir form>button:last-of-type{align-self:flex-start;margin-top:4px!important}
+#agir #f-don fieldset .flex{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#agir #f-don fieldset button{padding:8px 0;text-align:center}
+#agir #f-don>p:first-of-type{margin-top:0}
+#agir #f-don ul{margin:0!important}
+#agir #f-don .don-note{margin-top:auto!important}
+#agir input[type=email],#agir input[type=text]{height:52px}
+#agir .perks{list-style:none;padding:0;display:grid;gap:10px;font-size:15px}#agir .perks li{padding-left:26px;position:relative}#agir .perks li:before{content:"";position:absolute;left:0;top:.45em;width:12px;height:12px;border-radius:50%;background:#A6D308}
+.hl-creme{background:#F7EBC0;color:#123A22;padding:0 .22em;border-radius:.18em;-webkit-box-decoration-break:clone;box-decoration-break:clone;line-height:1.25}
+.hl-creme{background:none!important;color:#0E0E0E!important;padding:0!important;border-radius:0!important;text-decoration:underline;text-decoration-color:#F7EBC0;text-decoration-thickness:.09em;text-underline-offset:.12em}

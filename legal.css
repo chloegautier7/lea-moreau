@@ -1,0 +1,47 @@
+body.legal{margin:0;background:#F7EBC0;color:#0E0E0E;font-family:Questrial,system-ui,sans-serif;line-height:1.65;font-size:17px}
+.legal *{box-sizing:border-box}
+.legal .wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+.legal .skip{position:absolute;left:-999px;top:8px;background:#E8641A;color:#0E0E0E;padding:8px 16px;border-radius:99px;z-index:9}
+.legal .skip:focus{left:12px}
+.legal .lh{position:sticky;top:0;z-index:10;background:rgba(247,235,192,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(18,58,34,.12)}
+.legal .lh-in{display:flex;align-items:center;justify-content:space-between;height:64px}
+.legal .back{font-family:Urbanist,sans-serif;font-weight:800;color:#123A22;text-decoration:none;border:2px solid #123A22;border-radius:99px;padding:8px 18px}
+.legal .back:hover{background:#123A22;color:#F7EBC0}
+.legal .hero{position:relative;background:#123A22;color:#F7EBC0;overflow:hidden;padding:72px 0 64px}
+.legal .hero-bg{position:absolute;inset:0;background:url(motifs/vert-sillon.svg) center/cover;opacity:.4}
+.legal .hero-in{position:relative}
+.legal .eyebrow{font-size:14px;letter-spacing:.2em;text-transform:uppercase;margin:0 0 12px}
+.legal h1{font-family:Urbanist,sans-serif;font-weight:900;color:#A6D308;letter-spacing:-.02em;line-height:1.02;margin:0;font-size:clamp(2.3rem,6vw,4.2rem)}
+.legal .lead{max-width:640px;font-size:19px;margin:18px 0 0}
+.legal .main{padding-top:36px;padding-bottom:72px}
+.legal .sub{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:36px}
+.legal .sub a{font-family:Urbanist,sans-serif;font-weight:800;font-size:15px;color:#123A22;text-decoration:none;border:2px solid #123A22;border-radius:99px;padding:8px 18px}
+.legal .sub a:hover,.legal .sub a[aria-current]{background:#123A22;color:#F7EBC0}
+.legal .prose{max-width:760px}
+.legal h2{font-family:Urbanist,sans-serif;font-weight:900;color:#123A22;font-size:1.7rem;line-height:1.15;margin:2.2em 0 .5em}
+.legal .prose p,.legal .prose li{margin:.6em 0}
+.legal .prose ul{padding-left:1.2em}
+.legal .prose a{color:#123A22;text-decoration:underline;text-underline-offset:3px}
+.legal .prose a:hover{color:#0E0E0E;background:#A6D308}
+.legal .note{background:#123A22;color:#F7EBC0;border-radius:24px;padding:18px 22px;margin:0 0 8px}
+.legal .upd,.legal .src{font-size:15px}
+.legal .ltbl{width:100%;border-collapse:collapse;font-size:15.5px;margin:14px 0}
+.legal .ltbl th,.legal .ltbl td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid rgba(18,58,34,.25)}
+.legal .ltbl th{font-family:Urbanist,sans-serif;font-weight:800;color:#123A22;border-bottom:2px solid #123A22}
+.legal .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:24px 0}
+.legal .card{background:#123A22;color:#F7EBC0;border-radius:28px;padding:22px}
+.legal .card p{margin:0}
+.legal .card .big{font-family:Urbanist,sans-serif;font-weight:900;font-size:2.4rem;color:#A6D308;line-height:1;margin-bottom:8px}
+.legal .lf{position:relative;background:#0E0E0E;color:#F7EBC0;overflow:hidden;padding:48px 0 32px}
+.legal .lf-bg{position:absolute;inset:0;background:url(motifs/noir-ardoise.svg) center/cover;opacity:.6}
+.legal .lf-in{position:relative}
+.legal .fiction{font-size:14.5px;max-width:560px}
+.legal .lf-nav{display:flex;flex-wrap:wrap;gap:10px 22px;margin:18px 0}
+.legal .lf-nav a{color:#F7EBC0;font-size:15px}
+.legal .lf-nav a[aria-current]{color:#A6D308}
+.legal .copy{font-size:14px;margin:0}
+.legal :focus-visible{outline:3px solid #E8641A;outline-offset:3px}
+@media(max-width:640px){.legal .ltbl,.legal .ltbl tbody,.legal .ltbl tr,.legal .ltbl td{display:block}.legal .ltbl thead{display:none}.legal .ltbl tr{padding:10px 0;border-bottom:1px solid rgba(18,58,34,.25)}.legal .ltbl td{border:0;padding:3px 0}}
+.legal .ltbl{table-layout:fixed;width:100%;max-width:100%;white-space:normal}
+.legal .ltbl th,.legal .ltbl td{white-space:normal;overflow-wrap:anywhere}
+@media(max-width:640px){.legal .ltbl td[data-l]::before{content:attr(data-l)" : ";font-family:Urbanist,sans-serif;font-weight:800;color:#123A22}}

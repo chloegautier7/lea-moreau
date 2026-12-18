@@ -1,0 +1,11 @@
+SITE LEA MOREAU - mise en ligne avec GitHub Pages
+
+1. Creer un depot public sur github.com (New repository).
+2. "uploading an existing file" : glisser TOUT le contenu de ce dossier
+   (index.html doit etre a la racine du depot, .nojekyll compris).
+3. Settings > Pages > Deploy from a branch > main > / (root) > Save.
+4. Apres 1-2 minutes : https://VOTRE-PSEUDO.github.io/NOM-DU-DEPOT/
+
+Formulaires : dans app.js, remplir FORM_ENDPOINT avec l'adresse Formspree
+(compte gratuit sur formspree.io). Tant qu'il est vide, les inscriptions
+affichent le message de demonstration et ne sont pas enregistrees.
